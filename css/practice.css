@@ -824,3 +824,98 @@ body {
 .collection-entry:hover .collection-entry-arrow {
   transform: translateX(4px);
 }
+
+/* =================================
+   EDEN-KEYS｜打字動畫效果
+================================= */
+
+/* 新題目淡入 */
+.target-enter {
+  animation: targetEnter 0.35s ease-out;
+}
+
+@keyframes targetEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 答對：翡翠光效 */
+.target-correct {
+  animation: targetCorrect 0.35s ease-out;
+}
+
+@keyframes targetCorrect {
+  0% {
+    transform: scale(1);
+    text-shadow: none;
+  }
+
+  45% {
+    transform: scale(1.16);
+    color: #a8e6bd;
+    text-shadow:
+      0 0 10px rgba(82, 180, 120, 0.8),
+      0 0 25px rgba(198, 169, 107, 0.65);
+  }
+
+  100% {
+    transform: scale(1);
+    text-shadow: none;
+  }
+}
+
+/* 答錯：輕微震動 */
+.target-shake {
+  animation: targetShake 0.3s ease-in-out;
+}
+
+@keyframes targetShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* 虛擬鍵盤：答對時亮起 */
+.keyboard-key.key-correct {
+  background: #527b65;
+  color: #f7f4e9;
+  border-color: #e2d1a5;
+  box-shadow:
+    0 0 8px rgba(82, 123, 101, 0.8),
+    0 0 18px rgba(198, 169, 107, 0.35);
+  transform: translateY(3px);
+  transition: all 0.2s ease;
+}
+
+/* 減少動態效果的無障礙設定 */
+@media (prefers-reduced-motion: reduce) {
+  .target-enter,
+  .target-correct,
+  .target-shake {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+
+  .keyboard-key.key-correct {
+    transition: none;
+  }
+}
