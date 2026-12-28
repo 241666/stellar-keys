@@ -919,3 +919,101 @@ body {
     transition: none;
   }
 }
+
+
+/* =================================
+   EDEN-KEYS｜森林能量粒子
+================================= */
+
+/* 答對按鍵時，建立粒子動畫的定位區域 */
+.keyboard-key.key-correct {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* 翡翠與金色能量粒子 */
+.keyboard-key.key-correct::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: 3;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle, #e8d49a 0 2px, transparent 3px)
+      10% 20% / 8px 8px no-repeat,
+    radial-gradient(circle, #8fcba0 0 2px, transparent 3px)
+      85% 15% / 8px 8px no-repeat,
+    radial-gradient(circle, #d9bd76 0 2px, transparent 3px)
+      90% 75% / 8px 8px no-repeat,
+    radial-gradient(circle, #a8d9ae 0 2px, transparent 3px)
+      15% 85% / 8px 8px no-repeat,
+    radial-gradient(circle, #e8d49a 0 2px, transparent 3px)
+      50% 0% / 8px 8px no-repeat,
+    radial-gradient(circle, #8fcba0 0 2px, transparent 3px)
+      50% 100% / 8px 8px no-repeat;
+
+  animation: forestParticles 0.65s ease-out forwards;
+}
+
+/* 按鍵周圍的金色光環 */
+.keyboard-key.key-correct::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  pointer-events: none;
+
+  border: 1px solid rgba(226, 209, 165, 0.8);
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 12px rgba(82, 180, 120, 0.65),
+    0 0 24px rgba(198, 169, 107, 0.35);
+
+  animation: forestGlow 0.55s ease-out forwards;
+}
+
+/* 粒子向外散開 */
+@keyframes forestParticles {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(0deg);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(35deg);
+  }
+}
+
+/* 光環逐漸擴散 */
+@keyframes forestGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+/* 尊重使用者的減少動態效果設定 */
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-key.key-correct::before,
+  .keyboard-key.key-correct::after {
+    animation: none;
+    opacity: 0;
+  }
+}
