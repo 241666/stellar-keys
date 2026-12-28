@@ -30,6 +30,47 @@
     </p>
 
     <div class="target" id="target">F</div>
+    
+<!-- 第四至第六關：文字輸入練習區 -->
+<section class="text-practice-panel" id="text-practice-panel" hidden>
+
+  <p class="text-mode-label" id="text-mode-label">
+    WORD PRACTICE
+  </p>
+
+  <h2 class="text-mode-title" id="text-mode-title">
+    古語尋徑
+  </h2>
+
+  <p class="text-mode-description" id="text-mode-description">
+    仔細閱讀單字，依照提示完成輸入。
+  </p>
+
+  <!-- 題目文字 -->
+  <div class="text-prompt" id="text-prompt">
+    ANCIENT
+  </div>
+
+  <!-- 使用者輸入區 -->
+  <textarea
+    class="text-input"
+    id="text-input"
+    placeholder="在這裡輸入英文……"
+    spellcheck="false"
+    autocomplete="off"
+    autocapitalize="off"
+    aria-label="英文打字練習輸入區"
+  ></textarea>
+
+  <!-- 輸入進度 -->
+  <div class="text-progress-area">
+    <p id="text-progress">目前進度：0%</p>
+    <div class="text-progress-track">
+      <div class="text-progress-fill" id="text-progress-fill"></div>
+    </div>
+  </div>
+
+</section>
 
     <p class="hint" id="hint" aria-live="polite">
       找到鍵盤上的 F 鍵，準備好了就開始吧！
