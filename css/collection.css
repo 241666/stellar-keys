@@ -1,0 +1,362 @@
+
+/* =================================
+   EDEN-KEYS｜遺跡收藏圖鑑
+================================= */
+
+:root {
+  --bg: #0d1513;
+  --bg-light: #14211d;
+  --green-dark: #173d35;
+  --green: #527b65;
+  --gold: #c6a96b;
+  --gold-light: #e2d1a5;
+  --text: #f7f4e9;
+  --muted: #a9b2a7;
+  --border: rgba(198, 169, 107, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(44, 83, 66, 0.28),
+      transparent 55%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+}
+
+/* 頁首 */
+
+.collection-header {
+  text-align: center;
+  padding: 55px 20px 65px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.back-link {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: var(--gold-light);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin: 0 0 12px;
+}
+
+.collection-header h1 {
+  margin: 0;
+  color: var(--gold-light);
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* 主要內容 */
+
+.collection-main {
+  width: min(1050px, 90%);
+  margin: 0 auto;
+  padding: 55px 0 90px;
+}
+
+/* 收藏進度 */
+
+.progress-section {
+  padding: 28px 32px;
+  background: rgba(20, 33, 29, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 75px;
+}
+
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.progress-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+#collection-count {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.progress-track {
+  height: 5px;
+  margin: 18px 0 12px;
+  background: #29342f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--green),
+    var(--gold)
+  );
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+#progress-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 圖鑑標題 */
+
+.section-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--gold-light);
+  font-family: "Noto Serif TC", serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+/* 收藏卡片排列 */
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* 單張收藏卡片 */
+
+.fragment-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 20px 25px;
+  background: linear-gradient(
+    155deg,
+    rgba(32, 54, 45, 0.9),
+    rgba(16, 27, 23, 0.95)
+  );
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fragment-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(226, 209, 165, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.fragment-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.fragment-art-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 12, 10, 0.45);
+  border: 1px solid rgba(198, 169, 107, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fragment-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.fragment-card:hover .fragment-art {
+  transform: scale(1.05);
+}
+
+.fragment-card h3 {
+  margin: 12px 0 7px;
+  color: var(--gold-light);
+  font-family: "Noto Serif TC", serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.fragment-description {
+  min-height: 48px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* 尚未解鎖 */
+
+.fragment-card.locked {
+  background: rgba(18, 25, 22, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.fragment-card.locked .fragment-art-frame {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.fragment-card.locked .fragment-art {
+  opacity: 0.12;
+  filter: grayscale(1) brightness(0.5);
+}
+
+.fragment-card.locked h3 {
+  color: #89918b;
+}
+
+.fragment-card.locked .fragment-description {
+  color: #707b73;
+}
+
+.locked-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 4px 13px;
+  color: #929b93;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 已取得標記 */
+
+.collected-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 4px 13px;
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 頁尾 */
+
+.collection-footer {
+  padding: 25px 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.collection-footer p {
+  margin: 0;
+  color: #77847b;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* 平板 */
+
+@media (max-width: 800px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-main {
+    width: 88%;
+  }
+}
+
+/* 手機 */
+
+@media (max-width: 520px) {
+  .collection-header {
+    padding: 85px 20px 45px;
+  }
+
+  .back-link {
+    top: 20px;
+    left: 20px;
+  }
+
+  .collection-header h1 {
+    letter-spacing: 3px;
+  }
+
+  .collection-main {
+    width: 90%;
+    padding-top: 35px;
+  }
+
+  .progress-section {
+    padding: 22px 18px;
+    margin-bottom: 55px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .fragment-card {
+    padding: 20px;
+  }
+
+  .fragment-art-frame {
+    max-width: 260px;
+  }
+
+  .section-heading h2 {
+    font-size: 21px;
+  }
+}
