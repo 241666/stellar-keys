@@ -565,8 +565,10 @@ function startGame() {
 
 function calculateAccuracy() {
   if (currentMode === "keyboard") {
-    return currentQuestion > 0
-      ? Math.round((correctCount / currentQuestion) * 100)
+    const totalAttempts = correctCount + wrongCount;
+
+    return totalAttempts > 0
+      ? Math.round((correctCount / totalAttempts) * 100)
       : 0;
   }
 
