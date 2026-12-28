@@ -247,6 +247,18 @@ levelSelect.addEventListener("change", () => {
   renderKeyboard();
 });
 
+/* 播放指定動畫 */
+function playAnimation(element, animationClass) {
+  if (!element) return;
+
+  element.classList.remove(animationClass);
+
+  // 重新觸發 CSS 動畫
+  void element.offsetWidth;
+
+  element.classList.add(animationClass);
+}
+
 /* 更新鍵盤高亮 */
 function renderKeyboard() {
   keyboard.querySelectorAll("[data-key]").forEach((keyButton) => {
