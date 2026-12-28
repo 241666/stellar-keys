@@ -90,6 +90,27 @@ const rewardDetails = {
     name: "桃源核心",
     level: "第三關｜遺跡試煉",
     description: "蘊含桃源之力的古代核心，是通往桃源祕境的重要收藏。"
+  },
+
+  4: {
+    image: "images/ancient-compass.png",
+    name: "古語羅盤",
+    level: "第四關｜古語尋徑",
+    description: "指向森林深處的古老羅盤，能引領旅人尋找失落的道路。"
+  },
+
+  5: {
+    image: "images/moonlight-feather.png",
+    name: "月光羽章",
+    level: "第五關｜秘境敘事",
+    description: "承載月光與古老故事的羽章，記錄著秘境中的每一段旅程。"
+  },
+
+  6: {
+    image: "images/eden-chronicle.png",
+    name: "桃源秘典",
+    level: "第六關｜桃源篇章",
+    description: "記載桃源祕境歷史的古老典籍，是完成全部試煉後的重要紀念。"
   }
 };
 
@@ -126,15 +147,21 @@ const testRewardButton = document.getElementById("test-reward-button");
 if (testRewardButton) {
   testRewardButton.addEventListener("click", () => {
     const choice = prompt(
-      "想預覽哪個收藏道具？\n輸入 1：森林翡翠\n輸入 2：古木印記\n輸入 3：桃源核心"
-    );
+  "想預覽哪個收藏道具？\n" +
+  "輸入 1：森林翡翠\n" +
+  "輸入 2：古木印記\n" +
+  "輸入 3：桃源核心\n" +
+  "輸入 4：古語羅盤\n" +
+  "輸入 5：月光羽章\n" +
+  "輸入 6：桃源秘典"
+);
 
     if (choice === null) return;
 
     const selectedReward = rewardDetails[Number(choice)];
 
     if (!selectedReward) {
-      alert("請輸入 1、2 或 3，再試一次！");
+      alert("請輸入 1～6，再試一次！");
       return;
     }
 
