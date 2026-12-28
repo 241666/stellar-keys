@@ -268,6 +268,7 @@ function showTarget() {
 
   targetKey = currentQuestions[currentQuestion];
   targetElement.textContent = targetKey;
+  playAnimation(targetElement, "target-enter");
 
   progressElement.textContent =
     `第 ${selectedLevel} 關｜題目 ${currentQuestion + 1} / ${TOTAL_QUESTIONS}`;
@@ -411,8 +412,17 @@ function handleKey(key) {
     currentQuestion++;
     isTransitioning = true;
 
-    if (keyButton) keyButton.classList.add("pressed");
-    feedback.textContent = "答對了！";
+  if (keyButton) {
+    keyButton.classList.add("pressed");
+    keyButton.classList.add("key-correct");
+
+  setTimeout(() => {
+    keyButton.classList.remove("key-correct");
+  }, 400);
+}
+
+playAnimation(targetElement, "target-correct");
+feedback.textContent = "答對了！";
 
     setTimeout(() => {
       if (!isPlaying) return;
@@ -432,6 +442,7 @@ function handleKey(key) {
       setTimeout(() => keyButton.classList.remove("wrong"), 250);
     }
 
+    playAnimation(targetElement, "target-shake");
     feedback.textContent = `再試一次！這題要按 ${targetKey}。`;
     hintElement.textContent = `請找出 ${targetKey} 鍵，再試一次。`;
   }
