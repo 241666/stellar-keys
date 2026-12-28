@@ -1017,3 +1017,147 @@ body {
     opacity: 0;
   }
 }
+
+
+/* =================================
+   EDEN-KEYS｜進階文字練習區
+================================= */
+
+.text-practice-panel {
+  width: min(100%, 760px);
+  margin: 28px auto;
+  padding: 28px;
+  border: 1px solid rgba(198, 169, 107, 0.3);
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(41, 72, 62, 0.65),
+      rgba(16, 32, 29, 0.95)
+    );
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.text-practice-panel[hidden] {
+  display: none;
+}
+
+.text-mode-label {
+  margin: 0 0 10px;
+  color: #c6a96b;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+}
+
+.text-mode-title {
+  margin: 0 0 12px;
+  color: #e8e1d3;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: 0.08em;
+}
+
+.text-mode-description {
+  color: #b9c5b8;
+  line-height: 1.8;
+}
+
+.text-prompt {
+  margin: 24px 0;
+  padding: 24px 16px;
+  border: 1px solid rgba(198, 169, 107, 0.25);
+  border-radius: 12px;
+  background: rgba(10, 20, 18, 0.65);
+  color: #e2d1a5;
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.text-input {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid rgba(198, 169, 107, 0.4);
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  background: rgba(10, 17, 15, 0.8);
+  color: #f7f4e9;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.text-input::placeholder {
+  color: #829187;
+}
+
+.text-input:focus {
+  border-color: #c6a96b;
+  box-shadow: 0 0 0 3px rgba(198, 169, 107, 0.12);
+}
+
+.text-progress-area {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.text-progress-area p {
+  margin-bottom: 10px;
+  color: #d8d2c3;
+  font-size: 0.9rem;
+}
+
+.text-progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(232, 225, 211, 0.12);
+}
+
+.text-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #527b65,
+    #c6a96b
+  );
+  transition: width 0.2s ease;
+}
+
+/* 手機版調整 */
+@media (max-width: 600px) {
+  .text-practice-panel {
+    padding: 18px;
+  }
+
+  .text-prompt {
+    padding: 18px 12px;
+  }
+
+  .text-input {
+    min-height: 130px;
+  }
+}
+
+/* 尊重使用者的減少動態效果設定 */
+@media (prefers-reduced-motion: reduce) {
+  .text-input,
+  .text-progress-fill {
+    transition: none;
+  }
+}
