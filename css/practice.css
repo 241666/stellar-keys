@@ -785,3 +785,42 @@ body {
     right: 12px;
   }
 }
+
+/* 收藏圖鑑入口 */
+
+.collection-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto 25px;
+  padding: 11px 22px;
+  color: #e2d1a5;
+  background: rgba(23, 61, 53, 0.45);
+  border: 1px solid rgba(198, 169, 107, 0.55);
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.collection-entry:hover {
+  color: #f7f4e9;
+  background: #29483e;
+  border-color: #e2d1a5;
+  transform: translateY(-2px);
+}
+
+.collection-entry-icon {
+  color: #c6a96b;
+  font-size: 19px;
+}
+
+.collection-entry-arrow {
+  transition: transform 0.3s ease;
+}
+
+.collection-entry:hover .collection-entry-arrow {
+  transform: translateX(4px);
+}
