@@ -1161,3 +1161,8 @@ body {
     transition: none;
   }
 }
+
+/* 確保 hidden 屬性不會被其他 display 樣式覆蓋 */
+[hidden] {
+  display: none !important;
+}
